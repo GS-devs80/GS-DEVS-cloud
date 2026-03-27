@@ -1,2 +1,2 @@
 # GS-DEVS-cloud
-Live sever
+Live server 
