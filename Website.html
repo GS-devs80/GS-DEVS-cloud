@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GS DEVS | Professional Suite</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --neon: #00e5ff; --bg: #050505; --nav: rgba(0,0,0,0.9);
+            --text: #ffffff; --card-bg: rgba(255, 255, 255, 0.05);
+            --border: rgba(0, 229, 255, 0.1); --input-bg: #000;
+        }
+        .light-theme {
+            --bg: #f4f7f6; --nav: rgba(255,255,255,0.9); --text: #1a202c;
+            --card-bg: #ffffff; --border: #e2e8f0; --input-bg: #ffffff; --neon: #008ba3;
+        }
+        body { margin: 0; font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); transition: 0.4s; overflow-x: hidden; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 5%; background: var(--nav); backdrop-filter: blur(10px);
+            position: fixed; width: 90%; top: 0; z-index: 1000; border-bottom: 1px solid var(--border);
+        }
+        .left-nav { display: flex; align-items: center; gap: 15px; }
+        .theme-switch { width: 40px; height: 20px; background: #333; border-radius: 20px; position: relative; cursor: pointer; border: 1px solid var(--neon); }
+        .theme-switch::before { content: ''; position: absolute; width: 16px; height: 16px; background: var(--neon); border-radius: 50%; top: 2px; left: 2px; transition: 0.3s; }
+        .light-theme .theme-switch::before { left: 22px; }
+        .logo { font-size: 20px; font-weight: 900; color: var(--neon); cursor: pointer; text-transform: uppercase; }
+        .logo span { color: var(--text); font-weight: 300; }
+
+        .user-section { display: flex; align-items: center; gap: 10px; }
+        .user-name-tag { font-size: 11px; font-weight: bold; color: var(--neon); text-transform: uppercase; }
+        .logout-btn { font-size: 9px; color: #ff4444; cursor: pointer; border: 1px solid #ff4444; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; }
+        .login-nav-btn { font-size: 10px; font-weight: bold; color: var(--neon); cursor: pointer; border: 1px solid var(--neon); padding: 5px 12px; border-radius: 4px; text-transform: uppercase; }
+
+        /* --- WELCOME BANNER --- */
+        #welcomeBanner { 
+            display: none; width: 80%; margin: 20px auto; padding: 15px; 
+            border: 1px solid var(--neon); border-radius: 10px; 
+            background: rgba(0, 229, 255, 0.05); color: var(--neon);
+            font-weight: bold; text-align: center; animation: slideDown 0.5s;
+        }
+
+        /* --- PAGES --- */
+        .page { display: none; padding-top: 100px; min-height: 85vh; animation: fadeIn 0.5s; }
+        .active { display: block; }
+
+        .hero { text-align: center; padding: 40px 20px; }
+        .hero h1 { font-size: 3rem; margin: 0; letter-spacing: 5px; color: var(--neon); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; padding: 20px 10%; }
+        .card { background: var(--card-bg); border: 1px solid var(--border); padding: 25px; border-radius: 12px; text-align: center; }
+
+        .enquiry-strip {
+            background: var(--neon); color: #000; margin: 40px 10%; padding: 30px; border-radius: 15px; 
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+        }
+        .enquiry-btn { background: #000; color: #fff; padding: 12px 30px; border-radius: 8px; font-weight: bold; border: none; cursor: pointer; text-transform: uppercase; }
+
+        .form-container {
+            background: var(--card-bg); padding: 35px; border-radius: 20px;
+            max-width: 450px; margin: 20px auto; border: 1px solid var(--border);
+            box-shadow: 0px 15px 35px rgba(0,0,0,0.2);
+        }
+        label { font-weight: 600; color: var(--neon); display: block; margin-top: 15px; font-size: 12px; text-transform: uppercase; text-align: left; }
+        input, select, textarea {
+            width: 100%; padding: 12px; margin-top: 8px; border: 1px solid var(--border);
+            border-radius: 8px; background: var(--input-bg); color: var(--text); box-sizing: border-box;
+        }
+        .submit-final {
+            background: var(--neon); color: #000; width: 100%; padding: 15px;
+            border: none; border-radius: 8px; margin-top: 25px; font-weight: 900; cursor: pointer;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        footer { text-align: center; padding: 30px; color: #666; border-top: 1px solid var(--border); font-size: 12px; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="left-nav">
+            <div class="theme-switch" onclick="toggleTheme()"></div>
+            <div class="logo" onclick="showPage('home')">GS<span>DEVS</span></div>
+        </div>
+        <div id="authSection">
+            <div class="login-nav-btn" onclick="showPage('login')">LOGIN</div>
+        </div>
+    </nav>
+
+    <div id="home" class="page active">
+        <div id="welcomeBanner"></div>
+        <section class="hero">
+            <h1>GS DEVS</h1>
+            <p style="color: #888; letter-spacing: 3px;">SOFTWARE ARCHITECTURE & DESIGN</p>
+        </section>
+        <div class="grid">
+            <div class="card">
+                <h3 style="color:var(--neon)">Aura Engine</h3>
+                <p>Advanced logic systems for mobile-first development.</p>
+            </div>
+            <div class="card">
+                <h3 style="color:var(--neon)">Terminal X</h3>
+                <p>Secure encryption and data processing terminal.</p>
+            </div>
+        </div>
+        <div class="enquiry-strip">
+            <div>
+                <h2 style="margin:0">Need a Website?</h2>
+                <p style="margin:5px 0 0 0">Professional solutions for your business.</p>
+            </div>
+            <button class="enquiry-btn" onclick="showPage('enquiry')">Send Enquiry</button>
+        </div>
+    </div>
+
+    <div id="login" class="page">
+        <div class="form-container" style="max-width: 350px; text-align: center;">
+            <h2 style="color: var(--neon); margin: 0;">ADMIN LOGIN</h2>
+            <form id="loginForm">
+                <label>Developer ID</label>
+                <input type="text" id="devID" placeholder="GS-ADMIN" required>
+                <label>Passkey</label>
+                <input type="password" id="passkey" placeholder="••••••••" required>
+                <button type="submit" class="submit-final" id="loginBtn">AUTHORIZE ACCESS</button>
+                
+                <div style="margin-top: 15px; font-size: 11px; display: flex; justify-content: space-between;">
+                    <span onclick="forgotPassword()" style="color:#888; cursor:pointer;">Forgot Passkey?</span>
+                    <span onclick="showPage('signup')" style="color:var(--neon); cursor:pointer;">Create Cloud ID</span>
+                </div>
+
+                <button type="button" onclick="showPage('home')" style="background:transparent; color:#888; border:none; width:100%; margin-top:20px; cursor:pointer; font-size: 12px;">← Back to Home</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="signup" class="page">
+        <div class="form-container" style="max-width: 350px; text-align: center;">
+            <h2 style="color: var(--neon); margin: 0;">CREATE CLOUD ID</h2>
+            <form id="signupForm">
+                <label>Full Name</label>
+                <input type="text" id="newName" placeholder="Enter name" required>
+                <label>Developer ID</label>
+                <input type="text" id="newID" placeholder="Choose ID" required>
+                <label>Passkey</label>
+                <input type="password" id="newPass" placeholder="Set password" required>
+                <button type="submit" id="regBtn" class="submit-final">REGISTER ON CLOUD</button>
+                <button type="button" onclick="showPage('login')" style="background:transparent; color:#888; border:none; width:100%; margin-top:10px; cursor:pointer; font-size: 12px;">← Back to Login</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="enquiry" class="page">
+        <div class="form-container">
+            <h2 style="text-align:center; color: var(--neon); margin:0;">ENQUIRY TERMINAL</h2>
+            <form id="enquiryForm">
+                <label>Client Name</label>
+                <input type="text" name="Name" placeholder="Enter name" required>
+                <label>Business Name</label>
+                <input type="text" name="Business" placeholder="Ex: Sharma Coaching" required>
+                <label>Contact Number</label>
+                <input type="tel" name="Mobile" placeholder="10-digit mobile" required pattern="[0-9]{10}">
+                <label>Service Type</label>
+                <select name="Service" required>
+                    <option value="Landing Page">Educational Landing Page</option>
+                    <option value="Business Site">Business Website</option>
+                    <option value="App Design">Custom Software Design</option>
+                </select>
+                <label>Location Address</label>
+                <textarea name="Address" rows="2" placeholder="Full address details" required></textarea>
+                <button type="submit" class="submit-final">EXECUTE ENQUIRY</button>
+                <button type="button" onclick="showPage('home')" style="background:transparent; color:#888; border:none; width:100%; margin-top:15px; cursor:pointer; font-size: 12px;">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 GS DEVS | Designed by <span style="color:var(--neon)">GAUTAM</span></p>
+    </footer>
+
+    <script>
+        const firebaseBaseURL = "https://gs-devs-db-default-rtdb.firebaseio.com/users";
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function toggleTheme() { document.body.classList.toggle('light-theme'); }
+
+        // --- FORGOT PASSWORD LOGIC ---
+        function forgotPassword() {
+            const id = prompt("Enter your Developer ID to recover passkey:");
+            if (id) {
+                fetch(`${firebaseBaseURL}/${id}.json`)
+                .then(res => res.json())
+                .then(data => {
+                    if(data) {
+                        alert(`Hello ${data.name}! Your passkey is: ${data.pass}`);
+                    } else {
+                        alert("ID not found in Cloud Database.");
+                    }
+                })
+                .catch(() => alert("Cloud Sync Failed!"));
+            }
+        }
+
+        // --- SIGNUP LOGIC ---
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('regBtn');
+            const devId = document.getElementById('newID').value;
+            const userData = {
+                name: document.getElementById('newName').value,
+                pass: document.getElementById('newPass').value,
+                timestamp: new Date().toISOString()
+            };
+            
+            btn.innerText = "CONNECTING CLOUD...";
+            btn.disabled = true;
+
+            fetch(`${firebaseBaseURL}/${devId}.json`, { 
+                method: 'PUT', 
+                body: JSON.stringify(userData) 
+            })
+            .then(res => res.json())
+            .then(() => {
+                alert("Cloud ID Created Successfully!");
+                btn.innerText = "REGISTER ON CLOUD";
+                btn.disabled = false;
+                showPage('login');
+            })
+            .catch(() => { 
+                alert("Cloud Error!"); 
+                btn.disabled = false; 
+            });
+        });
+
+        // --- LOGIN LOGIC ---
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const id = document.getElementById('devID').value;
+            const pass = document.getElementById('passkey').value;
+            const loginBtn = document.getElementById('loginBtn');
+
+            loginBtn.innerText = "VERIFYING...";
+
+            fetch(`${firebaseBaseURL}/${id}.json`)
+            .then(res => res.json())
+            .then(data => {
+                if(data && data.pass === pass) {
+                    loginSuccess(data.name);
+                } else {
+                    alert("Unauthorized Access!");
+                    loginBtn.innerText = "AUTHORIZE ACCESS";
+                }
+            })
+            .catch(() => {
+                alert("Sync Error!");
+                loginBtn.innerText = "AUTHORIZE ACCESS";
+            });
+        });
+
+        function loginSuccess(name) {
+            document.getElementById('authSection').innerHTML = `
+                <div class="user-section">
+                    <span class="user-name-tag">${name}</span>
+                    <span class="logout-btn" onclick="location.reload()">Logout</span>
+                </div>
+            `;
+            const banner = document.getElementById('welcomeBanner');
+            banner.innerHTML = `👋 Welcome back, ${name.toUpperCase()}! GS DEVS Cloud Authorized.`;
+            banner.style.display = "block";
+            showPage('home');
+        }
+
+        document.getElementById('enquiryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            let message = "🚀 *GS DEVS: New Enquiry* 🚀%0A%0A";
+            formData.forEach((value, key) => { message += `*${key}:* ${value}%0A`; });
+            window.location.href = `https://api.whatsapp.com/send?phone=918051525776&text=${message}`;
+        });
+    </script>
+</body>
+</html>
